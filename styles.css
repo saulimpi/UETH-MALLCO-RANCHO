@@ -1,0 +1,108 @@
+/* Reiniciamos márgenes básicos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    
+    /* 1. Imagen de fondo de alta calidad */
+    background-image: url('https://unsplash.com'); 
+    
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+    
+    /* 2. Truco minimalista: Capa blanca semitransparente sobre la imagen */
+    box-shadow: inset 0 0 0 2000px rgba(255, 255, 255, 0.85); 
+}
+
+/* Estilo de la barra de navegación */
+nav {
+    background-color: #333;
+    font-family: Arial, sans-serif;
+}
+
+/* Alineamos el menú principal horizontalmente */
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+/* Estilos de los enlaces principales */
+.menu > li > a {
+    display: block;
+    padding: 20px 30px;
+    color: white;
+    text-decoration: none;
+}
+
+/* Efecto hover en el menú principal */
+.menu > li > a:hover {
+    background-color: #555;
+}
+
+/* --- PRIMER SUBMENÚ --- */
+/* Posición relativa para controlar el despliegue */
+.submenu {
+    position: relative;
+}
+
+/* Ocultamos el primer submenú */
+.submenu .hijos {
+    display: none;
+    position: absolute;
+    list-style: none;
+    background-color: #444;
+    top: 100%; /* Aparece justo debajo del menú principal */
+    left: 0;
+}
+
+/* Mostramos el primer submenú al pasar el cursor */
+.submenu:hover .hijos {
+    display: block;
+}
+
+/* --- SEGUNDO SUBMENÚ (Nietos) --- */
+/* Posición relativa obligatoria para que el nieto se guíe de este elemento */
+.nieto-container {
+    position: relative;
+}
+
+/* Ocultamos el submenú del submenú */
+.nieto-container .nietos {
+    display: none;
+    position: absolute;
+    list-style: none;
+    background-color: #555;
+    top: 0;       /* Alineado verticalmente con su contenedor */
+    left: 100%;   /* Desplazado completamente hacia la derecha */
+}
+
+/* Mostramos el segundo submenú al pasar el cursor por su fila */
+.nieto-container:hover .nietos {
+    display: block;
+}
+
+/* --- ESTILOS DE LOS ENLACES DE TODOS LOS SUBMENÚS --- */
+.hijos li a, .nietos li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    width: 200px;
+}
+
+/* Efectos hover individuales para los niveles internos */
+.hijos li a:hover {
+    background-color: #555;
+}
+
+.nietos li a:hover {
+    background-color: #777;
+}
